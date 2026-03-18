@@ -17,23 +17,21 @@ const Hero = () => {
   }, []);
 
   function Model(props) {
-    const { scene } = useGLTF("../../src/assets/aynpro.glb");
-    const modelRef = useRef();
+  const { scene } = useGLTF("/assets/aynpro.glb"); // public papkadan
+  const modelRef = useRef();
 
-    useFrame((state) => {
-      if (modelRef.current) {
-        modelRef.current.rotation.y =
-          (modelRef.current.rotation.y + 0.005) % (2 * Math.PI);
+  useFrame((state) => {
+    if (modelRef.current) {
+      modelRef.current.rotation.y =
+        (modelRef.current.rotation.y + 0.005) % (2 * Math.PI);
 
-        const s = props.scale + Math.sin(state.clock.getElapsedTime()) * 0.05;
-        modelRef.current.scale.set(s, s, s);
-      }
-    });
+      const s = props.scale + Math.sin(state.clock.getElapsedTime()) * 0.05;
+      modelRef.current.scale.set(s, s, s);
+    }
+  });
 
-    return (
-      <primitive ref={modelRef} object={scene} position={props.position} />
-    );
-  }
+  return <primitive ref={modelRef} object={scene} position={props.position} />;
+}
 
   return (
     <section className="bg-navi text-white overflow-hidden relative min-h-screen">
